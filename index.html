@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donation Landing Page</title>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    :root{
+      --brand-1:#005bea; --brand-2:#00c6fb;
+      --accent-1:#ff4b2b; --accent-2:#ff416c;
+      --bg:#f5f7fb; --card:#ffffff;
+      --text:#2f3542; --muted:#6c7a91;
+      --ring: rgba(0,91,234,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 70% -10%, #e9f6ff 0%, transparent 60%), var(--bg);
+      line-height:1.55;
+    }
+    
+    .hero{
+      position:relative;
+      padding:72px 24px 56px;
+      background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+      color:#fff;
+      overflow:hidden;
+    }
+    .hero__inner{max-width:1100px;margin:0 auto;text-align:center}
+    .hero h1{margin:0 0 10px;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:800}
+    .hero p{margin:0 auto;max-width:760px;font-size:clamp(.95rem,1.2vw,1.15rem);opacity:.95}
+    .hero__glow{
+      position:absolute;inset:auto -20% -50% -20%;height:400px;
+      background: radial-gradient(closest-side, rgba(255,255,255,.25), transparent 70%);
+      filter: blur(40px);pointer-events:none;
+    }
+    
+    .container{max-width:1100px;margin:0 auto;padding:28px 20px}
+    .grid{display:grid;gap:24px;grid-template-columns:1.1fr 1fr}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+    
+    .card{
+      background:var(--card);border-radius:16px;padding:22px;
+      border:1px solid rgba(0,0,0,.04);
+      box-shadow:0 10px 30px rgba(0,0,0,.06);
+    }
+    .card h2{margin:0 0 12px;color:var(--brand-1);font-size:clamp(1.2rem,2vw,1.5rem)}
+    .card p{color:var(--muted);margin-top:6px}
+    
+    .input{
+      width:100%;padding:14px;border:1px solid #e6e9f2;border-radius:12px;font-size:1rem;
+      outline:none;transition:border .2s, box-shadow .2s;background:#fff;
+    }
+    .input:focus{border-color:var(--brand-1);box-shadow:0 0 0 6px var(--ring)}
+    
+    .btn{
+      -webkit-tap-highlight-color: transparent; appearance:none; border:none; cursor:pointer;
+      padding:14px 22px;border-radius:999px;font-weight:700;letter-spacing:.2px;
+      transition:transform .12s ease, box-shadow .2s ease, filter .2s ease;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;user-select:none;
+    }
+    .btn:active{transform:translateY(1px) scale(.99)}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;
+      box-shadow:0 12px 24px rgba(255,65,108,.25), inset 0 -2px 0 rgba(0,0,0,.15);
+    }
+    .btn-primary:hover{filter:brightness(1.05);box-shadow:0 16px 28px rgba(255,65,108,.32)}
+    .btn-secondary{
+      background:linear-gradient(135deg,#5b86e5,#36d1dc);color:#fff;
+      box-shadow:0 12px 24px rgba(91,134,229,.25), inset 0 -2px 0 rgba(0,0,0,.1);
+    }
+    .btn-secondary:hover{filter:brightness(1.05);box-shadow:0 16px 28px rgba(91,134,229,.32)}
+    .btn-ghost{background:#fff;color:var(--brand-1);border:1px solid #e6e9f2}
+    
+    .stats{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .stat{background:#f7f9ff;border:1px solid #e6ecff;color:#223;padding:10px 14px;border-radius:12px;min-width:200px;text-align:center}
+    .progress{margin-top:14px;height:14px;border-radius:999px;background:#eef2f9;overflow:hidden;border:1px solid #e6e9f2}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--brand-2),var(--brand-1));transition:width .5s ease}
+    
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    footer{margin-top:40px;padding:24px;text-align:center;color:var(--muted)}
+    .note{font-size:.9rem;color:#7b879b;margin-top:10px}
+  </style>
+</head>
+<body>
+  
+  <header class="hero">
+    <div class="hero__inner">
+      <h1>Support Our Initiative</h1>
+      <p>Together, we can expand community education and healthcare access. Your gift powers real impact.</p>
+    </div>
+    <div class="hero__glow"></div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+  
+      <section class="card">
+        <h2>About the Initiative</h2>
+        <p>
+          We are raising funds to provide educational materials, healthcare outreach, and vocational support
+          for underserved communities. Every contribution moves us closer to sustainable change.
+        </p>
+
+        <div style="height:16px"></div>
+        <h2>Pitch Video</h2>
+        <div class="row">
+          <input id="videoUrl" class="input" placeholder="Paste YouTube link (e.g. https://youtu.be/XXXXXXXXXXX)" />
+          <button type="button" class="btn btn-ghost" onclick="loadVideo()">Load Video</button>
+        </div>
+        <div id="videoContainer" class="video-container" style="margin-top:14px"></div>
+        <div class="note">Tip: the last loaded YouTube link is remembered for your next visit.</div>
+      </section>
+
+  
+      <section class="card">
+        <h2>Donation Progress</h2>
+        <div class="stats">
+          <div class="stat"><strong>Target</strong><br/>₦5,000,000</div>
+          <div class="stat"><strong>Raised</strong><br/><span id="raisedAmount">₦0</span></div>
+        </div>
+        <div class="progress"><div id="progressBar" class="bar"></div></div>
+
+        <div style="height:16px"></div>
+        <h2>Make a Donation</h2>
+        <div class="row">
+          <input id="amountInput" class="input" type="number" min="100" step="100" placeholder="Amount (NGN)" />
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="payWithPaystack()">Donate Now</button>
+          <a class="btn btn-secondary" href="pitch-deck.pdf" target="_blank" rel="noopener">Download Pitch Deck</a>
+        </div>
+        <div class="note">Use Paystack test card: 4084 0840 8408 4081 • 12/30 • 123</div>
+      </section>
+    </div>
+  </main>
+
+  <footer>© 2025 Community Impact Initiative</footer>
+
+  <script>
+  
+    const TARGET = 5_000_000;
+    let raised = parseInt(localStorage.getItem("raisedAmount") || "0", 10);
+    const raisedEl = document.getElementById("raisedAmount");
+    const barEl = document.getElementById("progressBar");
+
+    function updateProgress() {
+      raisedEl.textContent = "₦" + raised.toLocaleString();
+      const pct = Math.min((raised / TARGET) * 100, 100);
+      barEl.style.width = pct + "%";
+      localStorage.setItem("raisedAmount", String(raised));
+    }
+    updateProgress();
+
+  
+    function payWithPaystack() {
+      const raw = document.getElementById("amountInput").value.trim();
+      const amount = Number(raw);
+      if (!amount || amount < 100) {
+        alert("Please enter a valid amount (minimum ₦100).");
+        return;
+      }
+
+  
+      const email = "donor@example.com";
+
+      const handler = PaystackPop.setup({
+        key: 'pk_test_39a4c93266e2ae4310cc9c5ad8e02a799352add7', 
+        email: email,
+        amount: Math.round(amount * 100), 
+        currency: 'NGN',
+        callback: function (response) {
+          
+          alert("Payment successful! Ref: " + response.reference);
+          raised += amount;
+          updateProgress();
+          document.getElementById("amountInput").value = "";
+        },
+        onClose: function () {
+          
+          console.log("Payment popup closed.");
+        }
+      });
+
+      try { handler.openIframe(); } catch (e) {
+        console.error("Paystack init error:", e);
+        alert("Could not open Paystack. Please check your network and try again.");
+      }
+    }
+
+    
+    function loadVideo() {
+      const input = document.getElementById("videoUrl");
+      const url = input.value.trim();
+      if (!url) return;
+
+      let id = "";
+      try {
+        if (url.includes("youtube.com")) {
+          const u = new URL(url);
+          id = u.searchParams.get("v") || "";
+        } else if (url.includes("youtu.be")) {
+          id = url.split("/").pop().split("?")[0];
+        }
+      } catch (e) {  }
+
+    
+      if (!id) {
+        const rx = /^.(?:youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|watch\?.+&v=)([^#&?]{11})./;
+        const m = url.match(rx);
+        if (m) id = m[1];
+      }
+
+      if (!id || id.length !== 11) {
+        alert("Invalid YouTube link.");
+        return;
+      }
+
+      localStorage.setItem("lastVideoUrl", url);
+      document.getElementById("videoContainer").innerHTML =
+        '<iframe width="100%" height="360" src="https://www.youtube.com/embed/' + id + '" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    }
+
+    
+    (function restoreVideo(){
+      const last = localStorage.getItem("lastVideoUrl");
+      if (last) {
+        document.getElementById("videoUrl").value = last;
+        loadVideo();
+      }
+    })();
+  </script>
+</body>
+</html>
